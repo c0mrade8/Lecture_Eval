@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture Summary Evaluator</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Lecture Evaluator</h1>
+    <p>Upload a lecture transcript and student summaries to generate a graded report.</p>
+
+    <div class="upload-section">
+        <h3>1. Lecture Transcript (.docx)</h3>
+        <input type="file" id="transcriptFile" accept=".docx">
+
+        <h3>2. Student Summaries (.xlsx)</h3>
+        <input type="file" id="summaryFile" accept=".xlsx">
+
+        <button onclick="runEvaluation()">Run Batch Evaluation</button>
+    </div>
+
+    <p id="status"></p>
+</div>
+
+<script>
+async function runEvaluation() {
+    const transcriptInput = document.getElementById("transcriptFile");
+    const summaryInput = document.getElementById("summaryFile");
+    const status = document.getElementById("status");
+
+    if (!transcriptInput.files[0] || !summaryInput.files[0]) {
+        alert("Please upload both files first.");
+        return;
+    }
+
+    const formData = new FormData();
+    // Key names 'transcript' and 'summaries' must match FastAPI arguments
+    formData.append("transcript", transcriptInput.files[0]);
+    formData.append("summaries", summaryInput.files[0]);
+
+    status.innerText = "⏳ Processing... This may take a moment per summary.";
+
+    try {
+        const response = await fetch("/evaluate-batch", {
+            method: "POST",
+            body: formData
+        });
+
+        if (!response.ok) throw new Error("Server error occurred.");
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        
+        // Auto-download the result
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "evaluation_results.xlsx";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        status.innerText = "✅ Evaluation complete! File downloaded.";
+    } catch (error) {
+        console.error(error);
+        status.innerText = "❌ An error occurred during processing.";
+    }
+}
+</script>
+
+</body>
+</html>

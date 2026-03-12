@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pandas
+sentence-transformers
+google-genai
+agno
+scikit-learn
+openpyxl
+python-docx

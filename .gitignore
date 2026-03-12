@@ -1,0 +1,6 @@
+evaluator/
+venv/
+__pycache__/
+*.xlsx
+.env
+.vscode/
