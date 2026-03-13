@@ -11,7 +11,7 @@ from agno.models.google import Gemini
 MODEL = Gemini(id="gemini-2.5-flash")
 
 # NOTE: Use environment variables for production!
-os.environ["GEMINI_API_KEY"] = "AIzaSyDyzcb4qNtit2A_SNNFH8MK2jZpng9Kg1Y"
+os.environ["GEMINI_API_KEY"] = "Your-Gemini-API-Key"
 
 embed_model = SentenceTransformer("all-MiniLM-L6-v2")
 chunks = []
